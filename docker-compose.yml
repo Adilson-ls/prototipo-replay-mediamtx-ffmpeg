@@ -1,0 +1,11 @@
+# Alternativa para rodar o MediaMTX em Docker na arena/servidor.
+# O servidor de replay (replay_server.py) roda no host com python3 + ffmpeg,
+# apontando MEDIAMTX_PLAYBACK para http://localhost:9996.
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+      - ./recordings:/recordings

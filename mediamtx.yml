@@ -1,0 +1,29 @@
+# MediaMTX — protótipo de replay (1 quadra)
+# Câmera real: troque o path quadra1 por:
+#   quadra1:
+#     source: rtsp://usuario:senha@192.168.1.50:554/stream1
+#     sourceOnDemand: no
+#     record: yes
+#     recordPath: ./recordings/%path/%Y-%m-%d_%H-%M-%S-%f_%z
+#     recordFormat: fmp4
+#     recordSegmentDuration: 10s
+#     recordDeleteAfter: 2h
+
+logLevel: info
+rtspAddress: :8554
+hlsAddress: :8888
+webrtcAddress: :8889
+api: yes
+apiAddress: :9997
+playback: yes
+playbackAddress: :9996
+
+paths:
+  quadra1:
+    # recebe o stream publicado pela câmera (ou pelo simulador)
+    record: yes
+    recordPath: ./recordings/%path/%Y-%m-%d_%H-%M-%S-%f_%z
+    recordFormat: fmp4
+    recordSegmentDuration: 10s
+    # buffer circular: guarda só as últimas 2 horas
+    recordDeleteAfter: 2h
